@@ -243,7 +243,7 @@ jobs:
           echo "=== checksums.txt ==="
           cat checksums.txt
       - name: Upload assets to existing release
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
           tag_name: ${{ inputs.release_tag }}
@@ -266,7 +266,7 @@ jobs:
           ref: ${{ inputs.release_tag }}
 
       - name: Set up Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '20'
           registry-url: 'https://registry.npmjs.org'
@@ -454,7 +454,7 @@ jobs:
           SHA_WINDOWS_ARM: ${{ steps.vars.outputs.sha_windows_arm }}
 
       - name: Create manifest refresh pull request
-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
           token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
           commit-message: "chore(packaging): refresh release docs and manifests for v${{ steps.vars.outputs.version }}"
